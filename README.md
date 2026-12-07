@@ -1,2 +1,2 @@
 # front-end-wip
-here check niyo re
+to do icon talaga tanggalin mga emoji nayan
