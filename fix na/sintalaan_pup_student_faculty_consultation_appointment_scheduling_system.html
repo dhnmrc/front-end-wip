@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sintalaan — PUP Student-Faculty Consultation &amp; Appointment Scheduling System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500;600;700&family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app-loader" class="app-loader">
+    <div class="app-loader-card">
+      <img src="assets/sintalaan-logo.jpg" alt="Sintalaan Logo" class="app-loader-logo" />
+      <h2 class="text-lg font-black text-maroon">SINTALAAN</h2>
+      <p class="caption-text text-muted">Loading PUP Advising Hub...</p>
+    </div>
+  </div>
+  <!-- TOAST NOTIFICATION CONTAINER -->
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- ===================================================================== -->
+  <!-- PUBLIC HOMEPAGE (DEFAULT ENTRY FOR UNAUTHENTICATED VISITORS)          -->
+  <!-- ===================================================================== -->
+  <div id="public-home" class="public-page">
+    <header class="public-header">
+      <div class="public-container public-header-inner">
+        <button type="button" onclick="showPublicView('home')" class="public-brand" aria-label="Sintalaan Home">
+          <span class="public-brand-emblem" aria-hidden="true">
+            <img src="assets/sintalaan-logo.jpg" alt="Sintalaan Logo" class="sintalaan-logo-img" />
+          </span>
+          <span class="public-brand-text">
+            <span class="public-brand-name">SINTALAAN</span>
+            <span class="public-brand-sub">by PUP</span>
+          </span>
+        </button>
+
+        <nav class="public-nav" aria-label="Public navigation">
+          <button type="button" onclick="showPublicView('home')" class="public-nav-link is-active">Home</button>
+          <button type="button" onclick="showPublicView('home', 'home-story')" class="public-nav-link">About</button>
+          <button type="button" onclick="showPublicView('home', 'home-stats')" class="public-nav-link">Campus Reach</button>
+          <button type="button" onclick="showPublicView('help')" class="public-nav-link">Help Center</button>
+        </nav>
+
+        <div class="public-header-actions">
+          <button type="button" onclick="showAuthScreen('signin')" class="btn btn-outline public-btn-login">Log in</button>
+          <button type="button" onclick="showAuthScreen('register')" class="btn btn-crimson public-btn-start">Get started</button>
+          <button type="button" onclick="togglePublicMobileMenu()" class="public-mobile-toggle" aria-label="Toggle navigation menu">
+            <svg class="icon-md" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="public-mobile-drawer hidden">
+        <div class="public-container public-mobile-drawer-inner">
+          <button type="button" onclick="showPublicView('home')" class="public-mobile-link">Home</button>
+          <button type="button" onclick="showPublicView('home', 'home-story')" class="public-mobile-link">About</button>
+          <button type="button" onclick="showPublicView('home', 'home-stats')" class="public-mobile-link">Campus Reach</button>
+          <button type="button" onclick="showPublicView('help')" class="public-mobile-link">Help Center</button>
+          <div class="public-mobile-cta-row">
+            <button type="button" onclick="showAuthScreen('signin')" class="btn btn-outline btn-block">Log in</button>
+            <button type="button" onclick="showAuthScreen('register')" class="btn btn-crimson btn-block">Get started</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero + UI Showcase Frame -->
+      <section class="public-section-white public-hero-section">
+        <div class="public-container">
+          <div class="public-hero-copy">
+            <span class="public-eyebrow-pill">PUP Sta. Mesa • Academic Advising Portal</span>
+            <h1 class="public-hero-title">Academic consultations, organized in one place</h1>
+            <p class="public-hero-lead">
+              Book verified faculty office hours, coordinate thesis group rosters, and track clearance endorsements across PUP colleges without hallway queues.
+            </p>
+            <div class="public-hero-actions">
+              <button type="button" onclick="showAuthScreen('register')" class="btn btn-crimson btn-lg font-space-mono">Get Started</button>
+              <button type="button" onclick="showPublicView('help')" class="btn btn-outline btn-lg font-space-mono">Visit Help Center</button>
+            </div>
+
+</div>
+
+          <div class="public-showcase-frame" aria-label="Sintalaan portal workflow preview">
+            <div class="public-browser-bar">
+              <div class="public-browser-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <div class="public-browser-url font-mono">sintalaan.pup.edu.ph</div>
+              <span class="public-browser-badge">Role-Verified Portal</span>
+            </div>
+            <div class="public-showcase-body">
+              <div class="public-showcase-top">
+                <div>
+                  <span class="public-showcase-kicker">3-Step Consultation Scheduler</span>
+                  <h2 class="public-showcase-heading">From faculty discovery to locked 30-minute advising slots</h2>
+                </div>
+                <div class="public-showcase-modes">
+                  <span class="mode-pill mode-inperson">🏫 In-Person</span>
+                  <span class="mode-pill mode-online">💻 Online</span>
+                </div>
+              </div>
+
+              <div class="public-showcase-grid">
+                <div class="public-preview-card">
+                  <span class="public-preview-step font-mono">STEP 01</span>
+                  <h3 class="public-preview-title">Choose Faculty Advisor</h3>
+                  <p class="public-preview-desc">Filter active professors by PUP college, department, or research focus.</p>
+                </div>
+                <div class="public-preview-card">
+                  <span class="public-preview-step font-mono">STEP 02</span>
+                  <h3 class="public-preview-title">Lock 30-Min Time Slots</h3>
+                  <p class="public-preview-desc">Inspect live month availability and reserve one or multiple open windows.</p>
+                </div>
+                <div class="public-preview-card">
+                  <span class="public-preview-step font-mono">STEP 03</span>
+                  <h3 class="public-preview-title">Dynamic Group Roster</h3>
+                  <p class="public-preview-desc">Add as many thesis or group members as needed and attach draft PDFs up to 15 MB.</p>
+                </div>
+              </div>
+
+              <div class="public-showcase-footer">
+                <div class="public-showcase-chip">✓ Real-Time Slot Locking</div>
+                <div class="public-showcase-chip">✓ Pre-Session Chat &amp; Files</div>
+                <div class="public-showcase-chip">✓ Endorsement &amp; Clearance Tracking</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Our Story / Book first, visit later -->
+      <section id="home-story" class="public-section-rose public-story-section">
+        <div class="public-container public-story-grid">
+          <div class="public-story-left">
+            <span class="public-eyebrow-pill">Our story</span>
+            <h2 class="public-section-title">Book first, visit later</h2>
+          </div>
+          <div class="public-story-right">
+            <p class="public-body-text">
+              Every PUPian knows the challenge of lining up early outside faculty rooms just to catch an advisor or process a single clearance signature. Sintalaan replaces unpredictable hallway waits with clear, organized 30-minute time slots.
+            </p>
+            <p class="public-body-text">
+              Students, faculty members, and college coordinators can coordinate consultations, thesis team rosters, and document endorsements effortlessly—saving hours of waiting time every semester.
+            </p>
+            <button type="button" onclick="showPublicView('help')" class="public-inline-link">
+              <span>Explore Help Center</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- In Numbers: 4-Column PUP Stats -->
+      <section id="home-stats" class="public-section-white public-stats-section">
+        <div class="public-container">
+          <div class="public-section-head">
+            <span class="public-eyebrow-pill">In numbers</span>
+            <h2 class="public-section-title">One platform, campus-wide reach</h2>
+            <p class="public-section-sub">Serving the Sintang Paaralan community with structured, role-verified transactions.</p>
+          </div>
+
+          <div class="public-stats-grid">
+            <div class="public-stat-item">
+              <p class="public-stat-value">1</p>
+              <p class="public-stat-label">Colleges</p>
+            </div>
+            <div class="public-stat-item">
+              <p class="public-stat-value">30 min</p>
+              <p class="public-stat-label">Window</p>
+            </div>
+            <div class="public-stat-item">
+              <p class="public-stat-value">2 Modes</p>
+              <p class="public-stat-label">In-Person &amp; Online</p>
+            </div>
+            <div class="public-stat-item">
+              <p class="public-stat-value">100%</p>
+              <p class="public-stat-label">Role-Verified</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PUP Academic Units Strip -->
+      <section class="public-section-rose public-units-section" aria-label="PUP Academic Units">
+  <div class="public-container">
+    <p class="public-units-label">Built for PUP Sta. Mesa colleges &amp; academic units</p>
+    <div class="public-units-strip">
+      <div class="public-unit-badge" title="College of Political Science and Public Administration">
+        <span class="public-unit-code">CPSPA</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+      <!-- CTA Banner -->
+      <section class="public-section-white public-cta-section">
+        <div class="public-container">
+          <div class="public-cta-banner">
+            <div>
+              <h2 class="public-cta-title">Ready to schedule your next consultation?</h2>
+              <p class="public-cta-sub">Sign in with your Gmail, Yahoo, or institutional email, or review our Help Center guides first.</p>
+            </div>
+            <div class="public-cta-actions">
+              <button type="button" onclick="showPublicView('help')" class="btn btn-outline btn-lg">Help Center</button>
+              <button type="button" onclick="showAuthScreen('signin')" class="btn btn-crimson btn-lg">Log in</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="public-footer">
+      <div class="public-container">
+        <div class="public-footer-top">
+          <div class="public-footer-brand-col">
+            <div class="public-footer-brand">
+              <span class="public-brand-emblem" aria-hidden="true">
+                <img src="assets/sintalaan-logo.jpg" alt="Sintalaan Logo" class="sintalaan-logo-img" />
+              </span>
+              <span class="public-brand-text">
+                <span class="public-brand-name text-white">SINTALAAN</span>
+                <span class="public-brand-sub text-amber-light">by PUP</span>
+              </span>
+            </div>
+            <p class="public-footer-desc">
+              Student-Faculty Consultation &amp; Academic Advising Hub for the Polytechnic University of the Philippines, Sta. Mesa, Manila.
+            </p>
+          </div>
+
+          <div class="public-footer-cols">
+            <div>
+              <h3 class="public-footer-heading">Portal</h3>
+              <ul class="public-footer-list">
+                <li><button type="button" onclick="showPublicView('home')">Home</button></li>
+                <li><button type="button" onclick="showPublicView('home', 'home-story')">Our story</button></li>
+                <li><button type="button" onclick="showPublicView('home', 'home-stats')">Campus Reach</button></li>
+                <li><button type="button" onclick="showAuthScreen('signin')">Log in</button></li>
+              </ul>
+            </div>
+            <div>
+              <h3 class="public-footer-heading">Support</h3>
+              <ul class="public-footer-list">
+                <li><button type="button" onclick="showPublicView('help')">Help Center</button></li>
+                <li><button type="button" onclick="showPublicView('help'); filterPublicHelpByTopic('group')">Group Roster Guide</button></li>
+                <li><button type="button" onclick="showPublicView('help'); filterPublicHelpByTopic('upload')">File Upload Policy</button></li>
+                <li><button type="button" onclick="showAuthScreen('register')">Create Account</button></li>
+              </ul>
+            </div>
+            <div>
+              <h3 class="public-footer-heading">University</h3>
+              <ul class="public-footer-list">
+                <li><span>PUP Sta. Mesa, Manila</span></li>
+                <li><span>Anonas St., Sampaloc</span></li>
+                <li><span class="font-mono">AY 2026–2027</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="public-footer-bottom">
+          <span>© 2026 Sintalaan • Polytechnic University of the Philippines</span>
+          <div class="public-footer-bottom-links">
+            <button type="button" onclick="showPublicView('help')">Help Center</button>
+            <button type="button" onclick="showAuthScreen('signin')">Sign In</button>
+            <span class="font-mono">AY 2026–2027</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- PUBLIC HELP CENTER (#public-help)                                     -->
+  <!-- ===================================================================== -->
+  <div id="public-help" class="public-page hidden">
+    <header class="public-header">
+      <div class="public-container public-header-inner">
+        <button type="button" onclick="showPublicView('home')" class="public-brand" aria-label="Sintalaan Home">
+          <span class="public-brand-emblem" aria-hidden="true">
+            <img src="assets/sintalaan-logo.jpg" alt="Sintalaan Logo" class="sintalaan-logo-img" />
+          </span>
+          <span class="public-brand-text">
+            <span class="public-brand-name">SINTALAAN</span>
+            <span class="public-brand-sub">by PUP</span>
+          </span>
+        </button>
+
+        <nav class="public-nav" aria-label="Public navigation">
+          <button type="button" onclick="showPublicView('home')" class="public-nav-link">Home</button>
+          <button type="button" onclick="showPublicView('home', 'home-story')" class="public-nav-link">About</button>
+          <button type="button" onclick="showPublicView('home', 'home-stats')" class="public-nav-link">Campus Reach</button>
+          <button type="button" onclick="showPublicView('help')" class="public-nav-link is-active">Help Center</button>
+        </nav>
+
+        <div class="public-header-actions">
+          <div class="public-header-search-wrap">
+            <svg class="search-input-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+            </svg>
+            <input id="public-help-header-search" type="text" oninput="setPublicHelpSearch(this.value)" placeholder="Search..." class="public-header-search" aria-label="Quick search help topics" />
+          </div>
+          <button type="button" onclick="showAuthScreen('signin')" class="btn btn-outline public-btn-login">Log in</button>
+          <button type="button" onclick="showAuthScreen('register')" class="btn btn-crimson public-btn-start">Get started</button>
+          <button type="button" onclick="togglePublicMobileMenu()" class="public-mobile-toggle" aria-label="Toggle navigation menu">
+            <svg class="icon-md" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="public-mobile-drawer hidden">
+        <div class="public-container public-mobile-drawer-inner">
+          <button type="button" onclick="showPublicView('home')" class="public-mobile-link">Home</button>
+          <button type="button" onclick="showPublicView('home', 'home-story')" class="public-mobile-link">About</button>
+          <button type="button" onclick="showPublicView('home', 'home-stats')" class="public-mobile-link">Campus Reach</button>
+          <button type="button" onclick="showPublicView('help')" class="public-mobile-link">Help Center</button>
+          <div class="public-mobile-cta-row">
+            <button type="button" onclick="showAuthScreen('signin')" class="btn btn-outline btn-block">Log in</button>
+            <button type="button" onclick="showAuthScreen('register')" class="btn btn-crimson btn-block">Get started</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- Help Center Search Hero -->
+      <section class="public-section-rose public-help-hero">
+        <div class="public-container public-help-hero-inner">
+          <span class="public-eyebrow-pill">Help center</span>
+          <h1 class="public-help-title">How can we help?</h1>
+          <p class="public-section-sub">Search our guides or browse the topics below.</p>
+
+          <div class="public-help-search-box">
+            <svg class="public-help-search-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+            </svg>
+            <input id="public-help-search" type="text" oninput="setPublicHelpSearch(this.value)" placeholder="Search for answers (e.g., + Add Member, Yahoo, slots, upload)..." class="public-help-search-input" aria-label="Search Help Center answers" />
+            <button id="public-help-clear-btn" type="button" onclick="setPublicHelpSearch('')" class="public-help-clear-btn hidden" aria-label="Clear search">✕</button>
+            <kbd class="public-kbd-badge font-mono">⌘K</kbd>
+          </div>
+
+          <div class="public-help-popular">
+            <span class="caption-text text-muted">Popular:</span>
+            <button type="button" onclick="filterPublicHelpByTopic('book')" class="public-popular-link">Booking slots</button>
+            <button type="button" onclick="filterPublicHelpByTopic('Add Member')" class="public-popular-link">Group roster</button>
+            <button type="button" onclick="filterPublicHelpByTopic('Yahoo')" class="public-popular-link">Email &amp; Yahoo</button>
+            <button type="button" onclick="filterPublicHelpByTopic('upload')" class="public-popular-link">File uploads</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3x2 Browse by topic -->
+      <section class="public-section-white public-topics-section">
+        <div class="public-container">
+          <div class="public-section-head">
+            <span class="public-eyebrow-pill">Topics</span>
+            <h2 class="public-section-title">Browse by topic</h2>
+            <p class="public-section-sub">Find answers organized by what you are trying to do.</p>
+          </div>
+
+          <div class="public-topics-grid">
+            <button type="button" onclick="filterPublicHelpByTopic('Gmail')" class="public-topic-card">
+              <span class="public-topic-icon" aria-hidden="true">👤</span>
+              <h3 class="public-topic-title">Accounts &amp; Sign-In</h3>
+              <p class="public-topic-desc">Sign in or register using Gmail, Yahoo, or any valid email address with role verification.</p>
+              <span class="public-topic-link">View guide →</span>
+            </button>
+
+            <button type="button" onclick="filterPublicHelpByTopic('Available')" class="public-topic-card">
+              <span class="public-topic-icon" aria-hidden="true">🗓</span>
+              <h3 class="public-topic-title">Booking &amp; Multi-Slots</h3>
+              <p class="public-topic-desc">Filter faculty by college and reserve one or multiple 30-minute windows across dates.</p>
+              <span class="public-topic-link">View guide →</span>
+            </button>
+
+            <button type="button" onclick="filterPublicHelpByTopic('Add Member')" class="public-topic-card">
+              <span class="public-topic-icon" aria-hidden="true">👥</span>
+              <h3 class="public-topic-title">Group &amp; Thesis Rosters</h3>
+              <p class="public-topic-desc">Click + Add Member in Step 3 to add more than 5 group or thesis team members.</p>
+              <span class="public-topic-link">View guide →</span>
+            </button>
+
+            <button type="button" onclick="filterPublicHelpByTopic('reschedule')" class="public-topic-card">
+              <span class="public-topic-icon" aria-hidden="true">💬</span>
+              <h3 class="public-topic-title">Reschedules &amp; Chat</h3>
+              <p class="public-topic-desc">Coordinate schedule changes, meeting links, and pre-session chat messages.</p>
+              <span class="public-topic-link">View guide →</span>
+            </button>
+
+            <button type="button" onclick="filterPublicHelpByTopic('Manage Availability')" class="public-topic-card">
+              <span class="public-topic-icon" aria-hidden="true">⏱</span>
+              <h3 class="public-topic-title">Faculty Availability</h3>
+              <p class="public-topic-desc">Organize slots by day, review student requests, and block or unblock windows.</p>
+              <span class="public-topic-link">View guide →</span>
+            </button>
+
+            <button type="button" onclick="filterPublicHelpByTopic('15 MB')" class="public-topic-card">
+              <span class="public-topic-icon" aria-hidden="true">📎</span>
+              <h3 class="public-topic-title">Documents &amp; Uploads</h3>
+              <p class="public-topic-desc">Attach PDF, DOC, DOCX, PNG, or JPG drafts up to 15 MB and track endorsements.</p>
+              <span class="public-topic-link">View guide →</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3-Column Most asked questions -->
+      <section id="public-help-faq-section" class="public-section-rose public-faq-section">
+        <div class="public-container">
+          <div class="public-section-head">
+            <span class="public-eyebrow-pill">Popular</span>
+            <h2 class="public-section-title">Most asked questions</h2>
+            <p class="public-section-sub">Quick answers to what students and faculty ask us most.</p>
+            <p id="public-help-result-count" class="caption-text font-bold text-crimson mt-8 hidden"></p>
+          </div>
+
+          <div id="public-help-faq-grid" class="public-faq-grid"></div>
+
+          <p class="public-faq-footer-note">
+            Still need assistance?
+            <button type="button" onclick="showAuthScreen('signin')" class="public-popular-link font-bold">Sign in to your portal</button>
+            to message your advisor or contact your College Coordinator.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="public-footer">
+      <div class="public-container">
+        <div class="public-footer-bottom public-footer-bottom-solo">
+          <span>© 2026 Sintalaan • Polytechnic University of the Philippines</span>
+          <div class="public-footer-bottom-links">
+            <button type="button" onclick="showPublicView('home')">Home</button>
+            <button type="button" onclick="showAuthScreen('signin')">Log in</button>
+            <button type="button" onclick="showAuthScreen('register')">Get started</button>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- RESTYLED WIREFRAME AUTHENTICATION SCREEN (#auth-screen)               -->
+  <!-- ===================================================================== -->
+  <div id="auth-screen" class="auth-screen hidden">
+    <header class="auth-topbar">
+      <div class="auth-topbar-inner">
+        <button type="button" onclick="showPublicView('home')" class="public-brand" aria-label="Sintalaan Home">
+          <span class="public-brand-emblem" aria-hidden="true">
+            <img src="assets/sintalaan-logo.jpg" alt="Sintalaan Logo" class="sintalaan-logo-img" />
+          </span>
+          <span class="public-brand-text">
+            <span class="public-brand-name">SINTALAAN</span>
+            <span class="public-brand-sub">by PUP</span>
+          </span>
+        </button>
+
+        <div class="auth-topbar-links">
+          <button type="button" onclick="showPublicView('home')" class="btn btn-sm btn-outline">← Back to Homepage</button>
+          <button type="button" onclick="showPublicView('help')" class="public-nav-link">Help Center</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="auth-main">
+      <div class="auth-wireframe-card">
+        <div class="hierarchy-tight-8">
+          <span class="public-eyebrow-pill">PUP Advising Portal</span>
+          <h1 id="auth-card-title" class="auth-form-title">Log in to your account</h1>
+          <p id="auth-card-sub" class="auth-form-sub">Welcome back! Enter your Email or Yahoo credentials to continue.</p>
+        </div>
+
+        <div class="auth-tabs" role="tablist" aria-label="Authentication mode">
+          <button id="tab-signin-btn" type="button" role="tab" aria-selected="true" onclick="switchAuthTab('signin')" class="auth-tab-btn is-active">Log In</button>
+          <button id="tab-register-btn" type="button" role="tab" aria-selected="false" onclick="switchAuthTab('register')" class="auth-tab-btn">Create Account</button>
+        </div>
+
+        <div id="login-error-box" class="alert-error hidden" role="alert">
+          <span class="alert-error-icon">✕</span>
+          <span id="login-error-text">Invalid email or password.</span>
+        </div>
+
+        <form id="pup-login-form" class="hierarchy-stack-16" novalidate>
+          <div class="hierarchy-tight-8">
+            <label for="login-email" class="field-label">Email</label>
+            <input id="login-email" type="email" autocomplete="email" required placeholder="you@gmail.com or you@yahoo.com" class="form-input form-input-lg" />
+          </div>
+
+          <div class="hierarchy-tight-8">
+            <div class="field-label-row">
+              <label for="login-password" class="field-label">Password</label>
+              <span class="caption-text text-muted">Role-Verified</span>
+            </div>
+            <div class="password-input-wrap">
+              <input id="login-password" type="password" autocomplete="current-password" required placeholder="Enter your password" class="form-input form-input-lg password-field-input" />
+              <button type="button" onclick="togglePasswordVisibility('login-password', this)" class="password-toggle-btn" aria-label="Show password" aria-pressed="false">
+                <svg class="icon-sm eye-show-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                </svg>
+                <svg class="icon-sm eye-hide-icon hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l18 18"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <button id="login-submit-btn" type="submit" class="btn btn-crimson btn-block btn-lg">
+            Log in →
+          </button>
+
+          <p class="auth-switch-note">
+            Don’t have an account?
+            <button type="button" onclick="switchAuthTab('register')" class="link-btn">Create account</button>
+          </p>
+        </form>
+
+        <form id="pup-register-form" class="hidden hierarchy-stack-16" novalidate>
+          <div class="hierarchy-tight-8">
+            <label for="reg-name" class="field-label">Full Name</label>
+            <input id="reg-name" type="text" required placeholder="First Name Last Name" class="form-input" />
+          </div>
+          <div class="form-grid-2">
+            <div class="hierarchy-tight-8">
+              <label for="reg-id" class="field-label-sm">Student / Employee No.</label>
+              <input id="reg-id" type="text" required placeholder="2023-XXXXX-MN-0" class="form-input font-mono" />
+            </div>
+            <div class="hierarchy-tight-8">
+              <label for="reg-section" class="field-label-sm">Course &amp; Section / Dept</label>
+              <input id="reg-section" type="text" required placeholder="e.g., BSCS 3-1" class="form-input" />
+            </div>
+          </div>
+          <div class="hierarchy-tight-8">
+            <label for="reg-email" class="field-label">Email</label>
+            <input id="reg-email" type="email" autocomplete="email" required placeholder="you@gmail.com or you@yahoo.com" class="form-input" />
+          </div>
+          <div class="hierarchy-tight-8">
+            <label for="reg-password" class="field-label">Password</label>
+            <div class="password-input-wrap">
+              <input id="reg-password" type="password" autocomplete="new-password" required minlength="8" placeholder="At least 8 characters" class="form-input password-field-input" />
+              <button type="button" onclick="togglePasswordVisibility('reg-password', this)" class="password-toggle-btn" aria-label="Show password" aria-pressed="false">
+                <svg class="icon-sm eye-show-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                </svg>
+                <svg class="icon-sm eye-hide-icon hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l18 18"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+          <button id="reg-submit-btn" type="submit" class="btn btn-crimson btn-block btn-lg">
+            Create account →
+          </button>
+
+          <p class="auth-switch-note">
+            Already have an account?
+            <button type="button" onclick="switchAuthTab('signin')" class="link-btn">Log in</button>
+          </p>
+        </form>
+
+        <div class="auth-help-footer">
+          <p class="auth-help-title">Need assistance accessing your workspace?</p>
+          <p>Check the <button type="button" onclick="showPublicView('help')" class="link-btn">Help Center</button> or contact your PUP College Coordinator.</p>
+        </div>
+      </div>
+    </main>
+
+    <footer class="auth-bottom-bar">
+      <span>© 2026 Sintalaan • Polytechnic University of the Philippines</span>
+      <div class="auth-bottom-links">
+        <button type="button" onclick="showPublicView('home')">Home</button>
+        <button type="button" onclick="showPublicView('help')">Help</button>
+        <span class="font-mono">AY 2026–2027</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- MAIN AUTHENTICATED APPLICATION SHELL (HIDDEN UNTIL AUTHENTICATED) -->
+  <div id="app-shell" class="app-shell hidden">
+    <div id="sidebar-backdrop" onclick="toggleSidebar(false)" class="sidebar-backdrop hidden"></div>
+
+    <!-- COLLAPSIBLE FROSTED SIDEBAR -->
+    <aside id="app-sidebar" class="app-sidebar" aria-label="Workspace navigation">
+      <div class="sidebar-top-section">
+        <div class="sidebar-header">
+          <div class="sidebar-brand" onclick="navigateTo('dashboard')" role="button" tabindex="0">
+            <div class="emblem-ring emblem-ring-md">
+              <div class="emblem-inner">
+                <img src="assets/sintalaan-logo.jpg" alt="Sintalaan Logo" class="sintalaan-logo-img" />
+              </div>
+            </div>
+            <div class="sidebar-hide-collapsed min-w-0">
+              <span class="sidebar-brand-title">SINTALAAN</span>
+              <span class="caption-text sidebar-brand-sub truncate">PUP Advising Hub</span>
+            </div>
+          </div>
+
+          <button id="desktop-rail-toggle" type="button" onclick="toggleDesktopRail()" title="Fold / Expand Navigation Sidebar" aria-label="Toggle sidebar width" class="sidebar-rail-btn">
+            <svg id="rail-toggle-icon" class="icon-sm" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M11 19l-7-7 7-7m8 14l-7-7 7-7"/>
+            </svg>
+          </button>
+
+          <button id="sidebar-close-btn" type="button" onclick="toggleSidebar(false)" aria-label="Close navigation" class="sidebar-close-btn">
+            <svg class="icon-md" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="sidebar-role-wrap sidebar-hide-collapsed">
+          <div class="sidebar-role-box">
+            <span class="caption-text sidebar-role-label">Account Role</span>
+            <span id="sidebar-role-badge" class="badge-pill sidebar-role-badge">—</span>
+          </div>
+        </div>
+
+        <nav id="sidebar-nav" class="sidebar-nav" aria-label="Categorized Primary Navigation"></nav>
+      </div>
+
+      <!-- User Profile Footer -->
+      <div class="sidebar-footer">
+        <div class="sidebar-user-row">
+          <div id="sidebar-user-avatar" class="sidebar-user-avatar">—</div>
+          <div class="sidebar-hide-collapsed min-w-0 flex-1">
+            <p id="sidebar-user-name" class="sidebar-user-name truncate">Signed Out</p>
+            <p id="sidebar-user-sub" class="caption-text sidebar-user-sub truncate">—</p>
+          </div>
+        </div>
+        <button id="change-password-btn" type="button" onclick="openChangePasswordModal()" class="sidebar-signout-btn">
+          <span class="sidebar-hide-collapsed">🔑 Change Password</span>
+        </button>
+        <button id="sign-out-btn" type="button" onclick="signOut()" class="sidebar-signout-btn">
+          <svg class="icon-sm shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+          </svg>
+          <span class="sidebar-hide-collapsed">Sign Out</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN WORKSPACE -->
+    <div id="app-main-wrapper" class="app-main-wrapper">
+      <header class="app-topbar">
+        <div class="topbar-inner">
+          <div class="topbar-brand">
+            <button id="mobile-menu-btn" type="button" onclick="toggleSidebar(true)" aria-label="Open navigation" class="mobile-menu-btn">
+              <svg class="icon-md" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+              </svg>
+            </button>
+            <div class="topbar-emblem" aria-hidden="true">
+              <img src="assets/sintalaan-logo.jpg" alt="Sintalaan Logo" class="sintalaan-logo-img" />
+            </div>
+            <button type="button" onclick="navigateTo('dashboard')" class="topbar-wordmark" aria-label="Go to dashboard">SINTALAAN</button>
+            <div class="topbar-page-context">
+              <span id="topbar-breadcrumb">Sintalaan</span>
+              <h1 id="topbar-page-title">PUP Consultation Portal</h1>
+            </div>
+          </div>
+
+          <nav id="primary-navigation" class="primary-navigation" aria-label="Primary navigation"></nav>
+
+          <div class="topbar-actions">
+            <button id="theme-toggle-btn" type="button" onclick="toggleTheme()" aria-label="Toggle dark mode" class="notif-bell-btn">
+              <span id="theme-toggle-icon">🌙</span>
+            </button>
+
+            <div class="notif-wrapper">
+              <button id="notif-bell-btn" type="button" onclick="toggleNotifications()" aria-label="Notifications" aria-expanded="false" class="notif-bell-btn">
+                <svg class="icon-md" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
+                </svg>
+                <span id="notif-unread-badge" class="badge-pill notif-unread-badge hidden">0</span>
+              </button>
+
+              <div id="notif-popover" class="notif-popover hidden" role="dialog" aria-label="Notifications list">
+                <div class="notif-popover-header">
+                  <div class="notif-popover-title-wrap">
+                    <span class="notif-popover-title">Notifications</span>
+                    <span id="notif-popover-count" class="badge-pill notif-popover-count">0 New</span>
+                  </div>
+                  <button id="notif-read-all-btn" type="button" onclick="markAllNotificationsRead()" class="caption-text notif-read-all-btn">
+                    Mark all read
+                  </button>
+                </div>
+                <div id="notif-list" class="notif-list"></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </header>
+
+      <main id="workspace-content" class="workspace-content"></main>
+
+      <footer class="app-footer">
+        <div class="footer-inner">
+          <div class="footer-brand">
+            <span class="footer-dot" aria-hidden="true"></span>
+            <span class="footer-title">Sintalaan — Polytechnic University of the Philippines</span>
+            <span class="footer-address">• Anonas St., Sta. Mesa, Manila</span>
+          </div>
+          <div class="footer-links">
+            <button type="button" onclick="navigateTo('about')" class="footer-link-btn">About Sintalaan</button>
+            <button type="button" onclick="navigateTo('help')" class="footer-link-btn">Help Center</button>
+            <span class="font-mono footer-ay">AY 2026–2027</span>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- ACCESSIBLE MODAL OVERLAY -->
+  <div id="modal-overlay" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div id="modal-container" class="modal-container"></div>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
